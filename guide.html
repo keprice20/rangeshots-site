@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RangeShots Guide</title>
+<meta name="description" content="How to connect RangeShots to a Mevo Gen2 and read the Live, Clubs and Settings screens.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="./"><img src="img/icon.png" alt="">RangeShots</a>
+  <div class="links"><a href="guide.html">Guide</a><a href="estimates.html">Estimates</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
+</nav>
+<div class="band"><main class="">
+<h1>Guide</h1>
+<p class="toc"><a href="#connect">Connect</a> · <a href="#demo">Demo</a> · <a href="#live">Live</a> · <a href="#clubs">Clubs</a> · <a href="#csv">CSV export</a> · <a href="#settings">Settings</a></p>
+
+<h2 id="connect">Connect your Mevo</h2>
+<ol>
+<li>Turn on the Mevo and close FS Golf on every device.</li>
+<li>On the iPad, open Settings › Wi-Fi and join the Mevo's network. Its name starts with <code>FS MG2-</code>.</li>
+<li>Open RangeShots. In its <a href="#settings">Settings</a>, set where you're hitting, your ball, the distance to the ball and the tee height.</li>
+<li>On <b>Live</b>, choose your club at the top right and tap <b>Connect</b>.</li>
+<li>Allow Local Network access when the iPad asks. RangeShots can't reach the Mevo without it.</li>
+<li>Wait for <b>Ready for a shot</b>, then hit.</li>
+</ol>
+<p>Change the club before you hit with a different one. Each shot is filed under the club that was chosen when you struck it. The iPad's screen stays on while you're connected. If you leave the app, it disconnects, and it reconnects when you come back.</p>
+
+<h2 id="demo">Try it without a Mevo</h2>
+<p>Tap <b>Demo</b> on Live. RangeShots plays made-up shots, different every time, with the club you choose. They aren't saved, and they disappear when you tap <b>Stop demo</b>.</p>
+
+<h2 id="live">Live</h2>
+<figure><img src="img/live-above.jpg" alt="Live screen seen from above, with a circle around the 7 iron shots"><figcaption>Live, seen from above, in demo mode</figcaption></figure>
+<p>Live shows today's last shot. Switch between <b>Range</b>, the view from the bay, and <b>Above</b>. The round arrow replays the flight.</p>
+<ul>
+<li><b>Flight line:</b> yellow when the shot flies straight. The more it curves away from where it started, the more it turns orange, then red. The label shows ball speed and peak height.</li>
+<li><b>Club square:</b> the club from above, turned to its estimated face angle, with an arrow along its estimated path. The arrow is blue up to 3° either way, yellow up to 6° and red beyond. Those limits are rules of thumb, not a standard.</li>
+<li><b>Shot strip:</b> newest first. Tap a shot to watch it again. Touch and hold it to delete it.</li>
+</ul>
+<h3>The numbers</h3>
+<div class="scroll"><table>
+<tr><th>Number</th><th>What it is</th></tr>
+<tr><td>Ball speed, club speed</td><td>In miles per hour</td></tr>
+<tr><td>Smash</td><td>Ball speed divided by club speed</td></tr>
+<tr><td>Launch, direction</td><td>How steeply the ball starts, and how far left (L) or right (R) of the target line</td></tr>
+<tr><td>Spin, spin axis</td><td>Total spin, and its tilt to the left or right. <b>Spin (guess)</b> means the Mevo estimated the spin instead of measuring it.</td></tr>
+<tr><td>Attack</td><td>Whether the club was moving down (−) or up as it met the ball</td></tr>
+<tr><td>Height</td><td>The top of the flight, in feet</td></tr>
+<tr><td>Face to path, face angle, club path, dynamic loft</td><td>Estimates, shown in dashed orange boxes with ≈. See <a href="estimates.html">how they work</a>.</td></tr>
+</table></div>
+<p>The Mevo reports carry, height, side distance, start direction and flight time. RangeShots calculates a flight shape that fits those numbers.</p>
+
+<h2 id="clubs">Clubs</h2>
+<figure><img src="img/clubs.jpg" alt="Clubs screen comparing several clubs"><figcaption>All clubs together, in demo mode</figcaption></figure>
+<p>Clubs shows where your shots landed, seen from above, for all clubs or one at a time. Choose today, the last 30 days or everything. A circle goes around a club's shots once there are 3. From 5 shots, the ones at the edges are colored:</p>
+<ul>
+<li><span class="key" style="background:#9933f2"></span>Purple: longest</li>
+<li><span class="key" style="background:#33e0f2"></span>Aqua: shortest</li>
+<li><span class="key" style="background:#ffde1a"></span>Yellow: farthest left</li>
+<li><span class="key" style="background:#ff2e29"></span>Red: farthest right</li>
+</ul>
+<p>With one club chosen, you also see its average carry and offline distance, how much each varies, and its average estimates. The spread is one standard deviation: roughly two shots in three land within it.</p>
+
+<h2 id="csv">Export to a spreadsheet</h2>
+<p>On Clubs, tap the share button to export the shots in the chosen period as a CSV file. It has the date, club, every measured number and the estimates, whose column names start with <code>EST</code>. Plus means right and minus means left.</p>
+
+<h2 id="settings">Settings</h2>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What to choose</th></tr>
+<tr><td>You play</td><td>Right- or left-handed. This decides whether a path reads as in-to-out or out-to-in, and a face as open or closed.</td></tr>
+<tr><td>Where you're hitting</td><td>Net or screen, or outdoors with full flight. Outdoors needs about 40 yards of open ball flight.</td></tr>
+<tr><td>Ball</td><td>Standard, or RCT for Titleist RCT balls</td></tr>
+<tr><td>Mevo to ball</td><td>6 to 12 feet</td></tr>
+<tr><td>Tee height</td><td>0 to 4 inches</td></tr>
+<tr><td>Address</td><td>Leave this at <code>192.168.2.1:5100</code> unless you know your Mevo uses another.</td></tr>
+</table></div>
+<p>Changing a session setting while connected reconnects the Mevo.</p>
+<footer><span>© 2026 Ken Price. RangeShots is not affiliated with or endorsed by FlightScope. FlightScope and Mevo are trademarks of their owner.</span></footer>
+</main></div>
+</body>
+</html>

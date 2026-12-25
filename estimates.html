@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RangeShots: How the estimates work</title>
+<meta name="description" content="How RangeShots estimates club path, face angle, face to path and dynamic loft, and when not to trust them.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="./"><img src="img/icon.png" alt="">RangeShots</a>
+  <div class="links"><a href="guide.html">Guide</a><a href="estimates.html">Estimates</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
+</nav>
+<div class="band"><main class="">
+<h1>How the estimates work</h1>
+<div class="panel"><p><strong>Estimated, not measured.</strong> RangeShots works out club path, face angle, face to path and dynamic loft from the ball's launch and the club's attack angle. They are not FlightScope Pro Package measurements.</p></div>
+
+<h2>The idea</h2>
+<p>A ball starts mostly where the face points, and its spin axis tilts according to the gap between face and path. Knowing where the ball started and how its spin tilted, you can work back to the face and path that would have produced it on a centered strike.</p>
+
+<h2>The formulas</h2>
+<p>Angles are in degrees, and positive means right of the target. <code>share</code> is how much of the launch comes from the face and loft: 0.85 for a driver and 0.75 for every other club.</p>
+<div class="scroll"><table>
+<tr><th>Estimate</th><th>Formula</th></tr>
+<tr><td>Spin loft</td><td><code>(launch angle − attack angle) ÷ share</code></td></tr>
+<tr><td>Dynamic loft</td><td><code>attack angle + spin loft</code></td></tr>
+<tr><td>Face to path</td><td><code>spin loft × tan(spin axis)</code></td></tr>
+<tr><td>Face angle</td><td><code>launch direction + (1 − share) × face to path</code></td></tr>
+<tr><td>Club path</td><td><code>face angle − face to path</code></td></tr>
+</table></div>
+
+<h2>An example</h2>
+<p>A 7 iron launches at 17°, 2° to the right, with an attack angle of −3° and a spin axis tilted 4° to the right.</p>
+<ul>
+<li>Spin loft: (17 + 3) ÷ 0.75 = 26.7°</li>
+<li>Dynamic loft: −3 + 26.7 = 23.7°</li>
+<li>Face to path: 26.7 × tan(4°) = 1.9° right</li>
+<li>Face angle: 2 + 0.25 × 1.9 = 2.5° right</li>
+<li>Club path: 2.5 − 1.9 = 0.6° right</li>
+</ul>
+
+<h2>How far to trust them</h2>
+<ul>
+<li><b>Irons and wedges:</b> expect roughly ±1° on a centered strike.</li>
+<li><b>Driver, woods and hybrids:</b> an off-center strike tilts the spin by itself, called gear effect. It can throw the path off by 2 to 4° or more.</li>
+<li><b>Aim:</b> if the Mevo points left or right of your target, every direction is off by the same amount.</li>
+<li><b>Averages:</b> 10 or more shots are steadier than one, but they can't fix the Mevo's aim or a habit of striking off-center.</li>
+</ul>
+
+<h2>When there is no estimate</h2>
+<p>RangeShots shows none when the Mevo guessed the spin instead of measuring it, or didn't measure an attack angle. A guessed spin would look like a perfectly square strike, so showing nothing is more honest.</p>
+<p>Swing plane and where the ball met the face can't be worked out from these numbers, so RangeShots doesn't show them.</p>
+<footer><span>© 2026 Ken Price. RangeShots is not affiliated with or endorsed by FlightScope. FlightScope and Mevo are trademarks of their owner.</span></footer>
+</main></div>
+</body>
+</html>

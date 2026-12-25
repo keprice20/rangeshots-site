@@ -1,0 +1,56 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#15181c,#e8ebee);--mute:light-dark(#5a626b,#9aa3ad);--acc:light-dark(#23773a,#7ed694);--panel:light-dark(#eff5ef,#15211a);--rule:light-dark(#dfe3e8,#2a3138)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--acc)}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+main{max-width:720px;margin:0 auto}
+.wide{max-width:1040px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1040px;margin:0 auto;padding:18px max(5vw,16px) 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}
+nav .brand img{width:30px;height:30px;border-radius:7px}
+nav .links{display:flex;gap:18px;font-size:15px}
+nav .links a{color:var(--mute);text-decoration:none}
+nav .links a:hover{color:var(--acc)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:22px;line-height:1.25;margin:40px 0 10px}
+.meta{color:var(--mute);margin:0 0 24px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.panel p{margin:0;font-size:18px}
+.panel strong{color:var(--acc)}
+ul{padding-left:20px}li{margin:5px 0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+footer{border-top:1px solid var(--rule);margin-top:56px;padding-top:16px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--mute)}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;text-align:center}
+.hero .icon{width:120px;margin:0 auto;border-radius:27px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hero .slogan{font-size:clamp(20px,3vw,26px);color:var(--acc);font-weight:600;margin:0}
+.hero .sub{color:var(--mute);font-size:18px;margin:6px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.shots img{border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.macshot{margin-top:20px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:12px}
+.feature{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.feature h3{margin:0 0 6px;font-size:17px}
+.feature p{margin:0;color:var(--mute);font-size:15px}
+@media (max-width:600px){.shots{grid-template-columns:1fr 1fr}.shots img:nth-child(3){display:none}nav .links{gap:12px;font-size:14px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin-top:12px}.gallery img{border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--mute);font-weight:600;font-size:14px}
+.scroll{overflow-x:auto}
+code{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:5px}li code,p code{white-space:nowrap}
+figure{margin:22px 0}figure img{border-radius:14px;border:1px solid var(--rule);margin:0 auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.pair figure{margin:0}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:1px solid var(--mute)}
+.toc{margin:0 0 8px;color:var(--mute)}
+nav{flex-wrap:wrap}nav .links{flex-wrap:wrap}
+@media (max-width:600px){.pair{grid-template-columns:1fr}}
